@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.9.37">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Raio-X da Geração de Empregos</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/clipboard/clipboard.min.js"></script>
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-html/popper.min.js"></script>
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-html/anchor.min.js"></script>
+<link href="dashboard_mercado_trabalho_v5_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="dashboard_mercado_trabalho_v5_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="dashboard_mercado_trabalho_v5_files/libs/quarto-html/quarto-syntax-highlighting-dark-d0ae9245876894da5ac7e18953ecc5cc.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="dashboard_mercado_trabalho_v5_files/libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="dashboard_mercado_trabalho_v5_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="dashboard_mercado_trabalho_v5_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="dashboard_mercado_trabalho_v5_files/libs/bootstrap/bootstrap-0b45552d26b93c8f2f3781f679b5dab0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="dashboard_mercado_trabalho_v5_files/libs/bootstrap/bootstrap-dark-0b45552d26b93c8f2f3781f679b5dab0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="light">
+<link href="dashboard_mercado_trabalho_v5_files/libs/bootstrap/bootstrap-0b45552d26b93c8f2f3781f679b5dab0.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-dashboard/quarto-dashboard.js"></script>
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-dashboard/stickythead.js"></script>
+
+
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-dashboard/web-components.js" type="module"></script>
+<script src="dashboard_mercado_trabalho_v5_files/libs/quarto-dashboard/components.js"></script>
+
+<link href="dashboard_mercado_trabalho_v5_files/libs/htmltools-fill-0.5.8.1/fill.css" rel="stylesheet">
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/htmlwidgets-1.6.4/htmlwidgets.js"></script>
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/plotly-binding-4.12.0/plotly.js"></script>
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/typedarray-0.1/typedarray.min.js"></script>
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/jquery-3.5.1/jquery.min.js"></script>
+
+<link href="dashboard_mercado_trabalho_v5_files/libs/crosstalk-1.2.1/css/crosstalk.min.css" rel="stylesheet">
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/crosstalk-1.2.1/js/crosstalk.min.js"></script>
+
+<link href="dashboard_mercado_trabalho_v5_files/libs/plotly-htmlwidgets-css-2.25.2/plotly-htmlwidgets.css" rel="stylesheet">
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/plotly-main-2.25.2/plotly-latest.min.js"></script>
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/core-js-2.5.3/shim.min.js"></script>
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/react-18.2.0/react.min.js"></script>
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/react-18.2.0/react-dom.min.js"></script>
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/reactwidget-2.0.0/react-tools.js"></script>
+
+<link href="dashboard_mercado_trabalho_v5_files/libs/reactable-0.4.5/reactable.css" rel="stylesheet">
+
+<script src="dashboard_mercado_trabalho_v5_files/libs/reactable-binding-0.4.5/reactable.js"></script>
+
+
+
+</head>
+
+<body class="quarto-dashboard fullcontent quarto-light">
+
+<header id="quarto-dashboard-header">
+<nav class="navbar navbar-expand-md slim" data-bs-theme="dark">
+  <div class="navbar-container container-fluid">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#dashboard-collapse" aria-controls="dashboard-collapse" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>    
+
+
+    <div class="navbar-brand-container">
+    <a href="#"><img src="logo_instituicao.png" alt="" class="navbar-logo light-content d-inline-block"></a>
+    <a href="#"><img src="logo_instituicao.png" alt="" class="navbar-logo dark-content d-inline-block"></a>
+      <div class="navbar-title">
+        <div class="navbar-title-text"><a href="#">Raio-X da Geração de Empregos</a></div>
+        <div class="navbar-subtitle">Pau dos Ferros &amp; Alto Oeste Potiguar</div>
+        
+      </div>
+    </div>
+<div id="dashboard-collapse" class="navbar-collapse collapse"><ul class="navbar-nav navbar-nav-scroll me-auto" role="tablist"><li class="nav-item" role="presentation"><a id="tab-visão-geral" class="nav-link active" data-bs-toggle="tab" role="tab" data-bs-target="#visão-geral" data-scrolling="true" href="#visão-geral" aria-controls="visão-geral" aria-selected="true"><span class="nav-link-text">Visão Geral</span></a></li><li class="nav-item" role="presentation"><a id="tab-análise-setorial" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#análise-setorial" data-scrolling="true" href="#análise-setorial" aria-controls="análise-setorial" aria-selected="false"><span class="nav-link-text">Análise Setorial</span></a></li><li class="nav-item" role="presentation"><a id="tab-perfil-do-trabalhador" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#perfil-do-trabalhador" data-scrolling="true" href="#perfil-do-trabalhador" aria-controls="perfil-do-trabalhador" aria-selected="false"><span class="nav-link-text">Perfil do Trabalhador</span></a></li><li class="nav-item" role="presentation"><a id="tab-sobre" class="nav-link" data-bs-toggle="tab" role="tab" data-bs-target="#sobre" data-scrolling="true" href="#sobre" aria-controls="sobre" aria-selected="false"><span class="nav-link-text">Sobre</span></a></li></ul></div></div>
+</nav>
+</header>
+<div class="page-layout-custom quarto-dashboard-content bslib-gap-spacing html-fill-container dashboard-scrolling quarto-dashboard-pages">  
+
+<div class="bslib-grid-item html-fill-item tab-content bslib-grid" data-layout="flow" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div id="visão-geral" class="dashboard-page tab-pane show active html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-visão-geral">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: 140px 480px 500px; grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-primary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div data-icon="arrow-up-right" class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-arrow-up-right"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+Saldo trimestral
+</p>
+<p class="value-box-value">
+79
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-secondary showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div data-icon="people-fill" class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-people-fill"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+Estoque de vínculos
+</p>
+<p class="value-box-value">
+4.716
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-success showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div data-icon="graph-up" class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-graph-up"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+Variação YoY (vs 2025T1)
+</p>
+<p class="value-box-value">
+2,5%
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card valuebox cell html-fill-item html-fill-container bslib-card bslib-value-box bg-info showcase-left-center" data-bslib-card-init="" data-require-bs-caller="card()">
+<div class="card-body html-fill-item html-fill-container">
+<div data-icon="pie-chart-fill" class="html-fill-item html-fill-container value-box-grid">
+<div class="value-box-showcase html-fill-item html-fill-container">
+
+<i class="bi bi-pie-chart-fill"></i></div>
+<div class="value-box-area">
+<p class="value-box-title">
+% do estoque regional
+</p>
+<p class="value-box-value">
+48,3%
+</p>
+</div>
+</div>
+</div>
+<script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Estoque mensal — município e região" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Estoque mensal — município e região
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-81a6eda2c386b45f3c7e" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-81a6eda2c386b45f3c7e">{"x":{"data":[{"x":[18262,18293,18322,18353,18383,18414,18444,18475,18506,18536,18567,18597,18628,18659,18687,18718,18748,18779,18809,18840,18871,18901,18932,18962,18993,19024,19052,19083,19113,19144,19174,19205,19236,19266,19297,19327,19358,19389,19417,19448,19478,19509,19539,19570,19601,19631,19662,19692,19723,19754,19783,19814,19844,19875,19905,19936,19967,19997,20028,20058,20089,20120,20148,20179,20209,20240,20270,20301,20332,20362,20393,20423,20513],"y":[6801,6885,6919,6852,6806,6812,6837,6819,6845,6945,6955,6911,6978,7011,7093,7219,7254,7431,7428,7486,7485,7574,7550,7559,7567,7606,7641,7698,7734,7814,7788,7806,7847,7906,7966,7911,7955,8032,8134,8140,8160,8226,8364,8390,8387,8462,8513,8524,8597,8655,8764,8808,8884,8943,8903,9012,9098,9163,9092,9092,9102,9201,9284,9375,9423,9405,9469,9584,9575,9789,10017,9537,9771],"text":["Alto Oeste Potiguar<br>jan/2020<br>Estoque:  6.801","Alto Oeste Potiguar<br>fev/2020<br>Estoque:  6.885","Alto Oeste Potiguar<br>mar/2020<br>Estoque:  6.919","Alto Oeste Potiguar<br>abr/2020<br>Estoque:  6.852","Alto Oeste Potiguar<br>mai/2020<br>Estoque:  6.806","Alto Oeste Potiguar<br>jun/2020<br>Estoque:  6.812","Alto Oeste Potiguar<br>jul/2020<br>Estoque:  6.837","Alto Oeste Potiguar<br>ago/2020<br>Estoque:  6.819","Alto Oeste Potiguar<br>set/2020<br>Estoque:  6.845","Alto Oeste Potiguar<br>out/2020<br>Estoque:  6.945","Alto Oeste Potiguar<br>nov/2020<br>Estoque:  6.955","Alto Oeste Potiguar<br>dez/2020<br>Estoque:  6.911","Alto Oeste Potiguar<br>jan/2021<br>Estoque:  6.978","Alto Oeste Potiguar<br>fev/2021<br>Estoque:  7.011","Alto Oeste Potiguar<br>mar/2021<br>Estoque:  7.093","Alto Oeste Potiguar<br>abr/2021<br>Estoque:  7.219","Alto Oeste Potiguar<br>mai/2021<br>Estoque:  7.254","Alto Oeste Potiguar<br>jun/2021<br>Estoque:  7.431","Alto Oeste Potiguar<br>jul/2021<br>Estoque:  7.428","Alto Oeste Potiguar<br>ago/2021<br>Estoque:  7.486","Alto Oeste Potiguar<br>set/2021<br>Estoque:  7.485","Alto Oeste Potiguar<br>out/2021<br>Estoque:  7.574","Alto Oeste Potiguar<br>nov/2021<br>Estoque:  7.550","Alto Oeste Potiguar<br>dez/2021<br>Estoque:  7.559","Alto Oeste Potiguar<br>jan/2022<br>Estoque:  7.567","Alto Oeste Potiguar<br>fev/2022<br>Estoque:  7.606","Alto Oeste Potiguar<br>mar/2022<br>Estoque:  7.641","Alto Oeste Potiguar<br>abr/2022<br>Estoque:  7.698","Alto Oeste Potiguar<br>mai/2022<br>Estoque:  7.734","Alto Oeste Potiguar<br>jun/2022<br>Estoque:  7.814","Alto Oeste Potiguar<br>jul/2022<br>Estoque:  7.788","Alto Oeste Potiguar<br>ago/2022<br>Estoque:  7.806","Alto Oeste Potiguar<br>set/2022<br>Estoque:  7.847","Alto Oeste Potiguar<br>out/2022<br>Estoque:  7.906","Alto Oeste Potiguar<br>nov/2022<br>Estoque:  7.966","Alto Oeste Potiguar<br>dez/2022<br>Estoque:  7.911","Alto Oeste Potiguar<br>jan/2023<br>Estoque:  7.955","Alto Oeste Potiguar<br>fev/2023<br>Estoque:  8.032","Alto Oeste Potiguar<br>mar/2023<br>Estoque:  8.134","Alto Oeste Potiguar<br>abr/2023<br>Estoque:  8.140","Alto Oeste Potiguar<br>mai/2023<br>Estoque:  8.160","Alto Oeste Potiguar<br>jun/2023<br>Estoque:  8.226","Alto Oeste Potiguar<br>jul/2023<br>Estoque:  8.364","Alto Oeste Potiguar<br>ago/2023<br>Estoque:  8.390","Alto Oeste Potiguar<br>set/2023<br>Estoque:  8.387","Alto Oeste Potiguar<br>out/2023<br>Estoque:  8.462","Alto Oeste Potiguar<br>nov/2023<br>Estoque:  8.513","Alto Oeste Potiguar<br>dez/2023<br>Estoque:  8.524","Alto Oeste Potiguar<br>jan/2024<br>Estoque:  8.597","Alto Oeste Potiguar<br>fev/2024<br>Estoque:  8.655","Alto Oeste Potiguar<br>mar/2024<br>Estoque:  8.764","Alto Oeste Potiguar<br>abr/2024<br>Estoque:  8.808","Alto Oeste Potiguar<br>mai/2024<br>Estoque:  8.884","Alto Oeste Potiguar<br>jun/2024<br>Estoque:  8.943","Alto Oeste Potiguar<br>jul/2024<br>Estoque:  8.903","Alto Oeste Potiguar<br>ago/2024<br>Estoque:  9.012","Alto Oeste Potiguar<br>set/2024<br>Estoque:  9.098","Alto Oeste Potiguar<br>out/2024<br>Estoque:  9.163","Alto Oeste Potiguar<br>nov/2024<br>Estoque:  9.092","Alto Oeste Potiguar<br>dez/2024<br>Estoque:  9.092","Alto Oeste Potiguar<br>jan/2025<br>Estoque:  9.102","Alto Oeste Potiguar<br>fev/2025<br>Estoque:  9.201","Alto Oeste Potiguar<br>mar/2025<br>Estoque:  9.284","Alto Oeste Potiguar<br>abr/2025<br>Estoque:  9.375","Alto Oeste Potiguar<br>mai/2025<br>Estoque:  9.423","Alto Oeste Potiguar<br>jun/2025<br>Estoque:  9.405","Alto Oeste Potiguar<br>jul/2025<br>Estoque:  9.469","Alto Oeste Potiguar<br>ago/2025<br>Estoque:  9.584","Alto Oeste Potiguar<br>set/2025<br>Estoque:  9.575","Alto Oeste Potiguar<br>out/2025<br>Estoque:  9.789","Alto Oeste Potiguar<br>nov/2025<br>Estoque: 10.017","Alto Oeste Potiguar<br>dez/2025<br>Estoque:  9.537","Alto Oeste Potiguar<br>mar/2026<br>Estoque:  9.771"],"type":"scatter","mode":"lines","line":{"width":3.9685039370078745,"color":"rgba(37,99,235,1)","dash":"solid"},"hoveron":"points","name":"Alto Oeste Potiguar","legendgroup":"Alto Oeste Potiguar","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[18262,18293,18322,18353,18383,18414,18444,18475,18506,18536,18567,18597,18628,18659,18687,18718,18748,18779,18809,18840,18871,18901,18932,18962,18993,19024,19052,19083,19113,19144,19174,19205,19236,19266,19297,19327,19358,19389,19417,19448,19478,19509,19539,19570,19601,19631,19662,19692,19723,19754,19783,19814,19844,19875,19905,19936,19967,19997,20028,20058,20089,20120,20148,20179,20209,20240,20270,20301,20332,20362,20393,20423,20513],"y":[3197,3268,3303,3243,3194,3197,3208,3193,3209,3231,3233,3203,3259,3310,3353,3423,3449,3608,3607,3636,3618,3686,3648,3637,3621,3664,3684,3725,3757,3810,3772,3793,3829,3846,3862,3852,3856,3874,3917,3935,3991,4044,4067,4073,4080,4146,4166,4171,4195,4231,4289,4306,4329,4374,4352,4428,4466,4503,4478,4533,4553,4562,4599,4632,4648,4620,4665,4686,4675,4703,4739,4637,4716],"text":["Pau dos Ferros/RN<br>jan/2020<br>Estoque:  3.197","Pau dos Ferros/RN<br>fev/2020<br>Estoque:  3.268","Pau dos Ferros/RN<br>mar/2020<br>Estoque:  3.303","Pau dos Ferros/RN<br>abr/2020<br>Estoque:  3.243","Pau dos Ferros/RN<br>mai/2020<br>Estoque:  3.194","Pau dos Ferros/RN<br>jun/2020<br>Estoque:  3.197","Pau dos Ferros/RN<br>jul/2020<br>Estoque:  3.208","Pau dos Ferros/RN<br>ago/2020<br>Estoque:  3.193","Pau dos Ferros/RN<br>set/2020<br>Estoque:  3.209","Pau dos Ferros/RN<br>out/2020<br>Estoque:  3.231","Pau dos Ferros/RN<br>nov/2020<br>Estoque:  3.233","Pau dos Ferros/RN<br>dez/2020<br>Estoque:  3.203","Pau dos Ferros/RN<br>jan/2021<br>Estoque:  3.259","Pau dos Ferros/RN<br>fev/2021<br>Estoque:  3.310","Pau dos Ferros/RN<br>mar/2021<br>Estoque:  3.353","Pau dos Ferros/RN<br>abr/2021<br>Estoque:  3.423","Pau dos Ferros/RN<br>mai/2021<br>Estoque:  3.449","Pau dos Ferros/RN<br>jun/2021<br>Estoque:  3.608","Pau dos Ferros/RN<br>jul/2021<br>Estoque:  3.607","Pau dos Ferros/RN<br>ago/2021<br>Estoque:  3.636","Pau dos Ferros/RN<br>set/2021<br>Estoque:  3.618","Pau dos Ferros/RN<br>out/2021<br>Estoque:  3.686","Pau dos Ferros/RN<br>nov/2021<br>Estoque:  3.648","Pau dos Ferros/RN<br>dez/2021<br>Estoque:  3.637","Pau dos Ferros/RN<br>jan/2022<br>Estoque:  3.621","Pau dos Ferros/RN<br>fev/2022<br>Estoque:  3.664","Pau dos Ferros/RN<br>mar/2022<br>Estoque:  3.684","Pau dos Ferros/RN<br>abr/2022<br>Estoque:  3.725","Pau dos Ferros/RN<br>mai/2022<br>Estoque:  3.757","Pau dos Ferros/RN<br>jun/2022<br>Estoque:  3.810","Pau dos Ferros/RN<br>jul/2022<br>Estoque:  3.772","Pau dos Ferros/RN<br>ago/2022<br>Estoque:  3.793","Pau dos Ferros/RN<br>set/2022<br>Estoque:  3.829","Pau dos Ferros/RN<br>out/2022<br>Estoque:  3.846","Pau dos Ferros/RN<br>nov/2022<br>Estoque:  3.862","Pau dos Ferros/RN<br>dez/2022<br>Estoque:  3.852","Pau dos Ferros/RN<br>jan/2023<br>Estoque:  3.856","Pau dos Ferros/RN<br>fev/2023<br>Estoque:  3.874","Pau dos Ferros/RN<br>mar/2023<br>Estoque:  3.917","Pau dos Ferros/RN<br>abr/2023<br>Estoque:  3.935","Pau dos Ferros/RN<br>mai/2023<br>Estoque:  3.991","Pau dos Ferros/RN<br>jun/2023<br>Estoque:  4.044","Pau dos Ferros/RN<br>jul/2023<br>Estoque:  4.067","Pau dos Ferros/RN<br>ago/2023<br>Estoque:  4.073","Pau dos Ferros/RN<br>set/2023<br>Estoque:  4.080","Pau dos Ferros/RN<br>out/2023<br>Estoque:  4.146","Pau dos Ferros/RN<br>nov/2023<br>Estoque:  4.166","Pau dos Ferros/RN<br>dez/2023<br>Estoque:  4.171","Pau dos Ferros/RN<br>jan/2024<br>Estoque:  4.195","Pau dos Ferros/RN<br>fev/2024<br>Estoque:  4.231","Pau dos Ferros/RN<br>mar/2024<br>Estoque:  4.289","Pau dos Ferros/RN<br>abr/2024<br>Estoque:  4.306","Pau dos Ferros/RN<br>mai/2024<br>Estoque:  4.329","Pau dos Ferros/RN<br>jun/2024<br>Estoque:  4.374","Pau dos Ferros/RN<br>jul/2024<br>Estoque:  4.352","Pau dos Ferros/RN<br>ago/2024<br>Estoque:  4.428","Pau dos Ferros/RN<br>set/2024<br>Estoque:  4.466","Pau dos Ferros/RN<br>out/2024<br>Estoque:  4.503","Pau dos Ferros/RN<br>nov/2024<br>Estoque:  4.478","Pau dos Ferros/RN<br>dez/2024<br>Estoque:  4.533","Pau dos Ferros/RN<br>jan/2025<br>Estoque:  4.553","Pau dos Ferros/RN<br>fev/2025<br>Estoque:  4.562","Pau dos Ferros/RN<br>mar/2025<br>Estoque:  4.599","Pau dos Ferros/RN<br>abr/2025<br>Estoque:  4.632","Pau dos Ferros/RN<br>mai/2025<br>Estoque:  4.648","Pau dos Ferros/RN<br>jun/2025<br>Estoque:  4.620","Pau dos Ferros/RN<br>jul/2025<br>Estoque:  4.665","Pau dos Ferros/RN<br>ago/2025<br>Estoque:  4.686","Pau dos Ferros/RN<br>set/2025<br>Estoque:  4.675","Pau dos Ferros/RN<br>out/2025<br>Estoque:  4.703","Pau dos Ferros/RN<br>nov/2025<br>Estoque:  4.739","Pau dos Ferros/RN<br>dez/2025<br>Estoque:  4.637","Pau dos Ferros/RN<br>mar/2026<br>Estoque:  4.716"],"type":"scatter","mode":"lines","line":{"width":3.9685039370078745,"color":"rgba(217,119,6,1)","dash":"solid"},"hoveron":"points","name":"Pau dos Ferros/RN","legendgroup":"Pau dos Ferros/RN","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":27.68949771689498,"r":7.3059360730593621,"b":27.031963470319642,"l":54.794520547945226},"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[18149.450000000001,20625.549999999999],"tickmode":"array","ticktext":["2020","2022","2024","2026"],"tickvals":[18262,18993,19723,20454],"categoryorder":"array","categoryarray":["2020","2022","2024","2026"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[2851.8000000000002,10358.200000000001],"tickmode":"array","ticktext":["4000","6000","8000","10000"],"tickvals":[4000,6000,8000,10000],"categoryorder":"array","categoryarray":["4000","6000","8000","10000"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Estoque de vínculos","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","x":0.5,"y":-0.14999999999999999,"xanchor":"center","yanchor":"top","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false,"modeBarButtonsToRemove":["select2d","lasso2d","autoScale2d"]},"source":"A","attrs":{"2bd01c14e18":{"x":{},"y":{},"colour":{},"text":{},"type":"scatter"}},"cur_data":"2bd01c14e18","visdat":{"2bd01c14e18":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card cell html-fill-item html-fill-container bslib-card" data-title="Saldo trimestral — município (últimos trimestres)" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Saldo trimestral — município (últimos trimestres)
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-22a46be444ad773041a5" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-22a46be444ad773041a5">{"x":{"data":[{"orientation":"v","width":0.90000000000000036,"base":-35,"x":[5],"y":[35],"text":"2025T4<br>Saldo: -35","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(185,28,28,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.89999999999999991,0.90000000000000013,0.90000000000000036,0.90000000000000036,0.90000000000000036],"base":[0,0,0,0,0],"x":[1,2,3,4,6],"y":[69,60,24,55,79],"text":["2024T4<br>Saldo:  69","2025T1<br>Saldo:  60","2025T2<br>Saldo:  24","2025T3<br>Saldo:  55","2026T1<br>Saldo:  79"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(37,99,235,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,2,3,4,5,6],"y":[69,60,24,55,-35,79],"text":[" 69"," 60"," 24"," 55","-35"," 79"],"hovertext":["2024T4<br>Saldo:  69","2025T1<br>Saldo:  60","2025T2<br>Saldo:  24","2025T3<br>Saldo:  55","2025T4<br>Saldo: -35","2026T1<br>Saldo:  79"],"textfont":{"size":12.09448818897638,"color":"rgba(31,41,55,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[0.40000000000000002,6.5999999999999996],"y":[0,0],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(55,65,81,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":27.68949771689498,"r":7.3059360730593621,"b":34.761222892519811,"l":43.105022831050242},"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,6.5999999999999996],"tickmode":"array","ticktext":["2024T4","2025T1","2025T2","2025T3","2025T4","2026T1"],"tickvals":[1,2,3,3.9999999999999996,5,6],"categoryorder":"array","categoryarray":["2024T4","2025T1","2025T2","2025T3","2025T4","2026T1"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-45,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-52.099999999999994,99.519999999999996],"tickmode":"array","ticktext":["-50","0","50"],"tickvals":[-50,0,50],"categoryorder":"array","categoryarray":["-50","0","50"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Saldo","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false},"source":"A","attrs":{"2bd0218667e5":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"},"2bd04c9336d4":{"x":{},"y":{},"fill":{},"text":{},"label":{},"vjust":{}},"2bd030205944":{"yintercept":{}}},"cur_data":"2bd0218667e5","visdat":{"2bd0218667e5":["function (y) ","x"],"2bd04c9336d4":["function (y) ","x"],"2bd030205944":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 60fr) minmax(3em, 40fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Ranking municipal por saldo" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Ranking municipal por saldo
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-2e62dfc974c354c2d237" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-2e62dfc974c354c2d237">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Posição":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"Município":["São Miguel","Pau dos Ferros/RN","Marcelino Vieira","Martins","Riacho da Cruz","Tenente Ananias","Antônio Martins","Major Sales","Doutor Severiano","João Dias","Coronel João Pessoa","José da Penha","Riacho de Santana","Luís Gomes","Lucrécia"],"Admissões":[174,496,21,65,18,24,16,8,11,14,7,5,4,5,5],"Desligamentos":[92,417,2,46,7,14,7,1,5,8,3,1,1,3,4],"Saldo":[82,79,19,19,11,10,9,7,6,6,4,4,3,2,1],"% saldo regional":["35,0%","33,8%","8,1%","8,1%","4,7%","4,3%","3,8%","3,0%","2,6%","2,6%","1,7%","1,7%","1,3%","0,9%","0,4%"]},"columns":[{"id":"Posição","name":"Posição","type":"numeric"},{"id":"Município","name":"Município","type":"character"},{"id":"Admissões","name":"Admissões","type":"numeric","format":{"cell":{"separators":true},"aggregated":{"separators":true}}},{"id":"Desligamentos","name":"Desligamentos","type":"numeric","format":{"cell":{"separators":true},"aggregated":{"separators":true}}},{"id":"Saldo","name":"Saldo","type":"numeric","format":{"cell":{"separators":true},"aggregated":{"separators":true}}},{"id":"% saldo regional","name":"% saldo regional","type":"character"}],"searchable":true,"defaultPageSize":10,"highlight":true,"striped":true,"rowStyle":[null,{"background":"#DBEAFE","fontWeight":"bold"},null,null,null,null,null,null,null,null,null,null,null,null,null],"theme":{"headerStyle":{"background":"#1F4E79","color":"white"}},"dataKey":"3312435d1c4f924176e996154d7c643a"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div><div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Saldo por setor — 2026T1" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Saldo por setor — 2026T1
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-c50547af22e03d6f8d22" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-c50547af22e03d6f8d22">{"x":{"data":[{"orientation":"v","width":1,"base":0.55000000000000004,"x":[0.5],"y":[0.89999999999999991],"text":"Construção<br>Saldo:  1","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(217,119,6,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":8,"base":1.55,"x":[4],"y":[0.90000000000000013],"text":"Indústria<br>Saldo:  8","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(37,99,235,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":20,"base":2.5499999999999998,"x":[10],"y":[0.90000000000000036],"text":"Serviços<br>Saldo: 20","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(15,118,110,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":50,"base":3.5499999999999998,"x":[25],"y":[0.90000000000000036],"text":"Comércio<br>Saldo: 50","type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(124,58,237,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1,8,20,50],"y":[1,2,3,4],"text":[" 1"," 8","20","50"],"hovertext":["Construção<br>Saldo:  1","Indústria<br>Saldo:  8","Serviços<br>Saldo: 20","Comércio<br>Saldo: 50"],"textfont":{"size":12.09448818897638,"color":"rgba(31,41,55,1)"},"type":"scatter","mode":"text","hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[0,0],"y":[0.40000000000000002,4.5999999999999996],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(55,65,81,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":27.68949771689498,"r":7.3059360730593621,"b":41.643835616438366,"l":69.406392694063953},"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-6,59],"tickmode":"array","ticktext":["0","20","40"],"tickvals":[0,20,40],"categoryorder":"array","categoryarray":["0","20","40"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"y","title":{"text":"Saldo líquido","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,4.5999999999999996],"tickmode":"array","ticktext":["Construção","Indústria","Serviços","Comércio"],"tickvals":[1,2,3,4],"categoryorder":"array","categoryarray":["Construção","Indústria","Serviços","Comércio"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":false,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false},"source":"A","attrs":{"2bd054e5525":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"},"2bd0709671e3":{"x":{},"y":{},"fill":{},"text":{},"label":{},"hjust":{}},"2bd03a8f7482":{"xintercept":{}}},"cur_data":"2bd054e5525","visdat":{"2bd054e5525":["function (y) ","x"],"2bd0709671e3":["function (y) ","x"],"2bd03a8f7482":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+</div>
+</div>
+<div id="análise-setorial" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-análise-setorial">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: 500px 450px; grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Saldo trimestral por setor — últimos 5 trimestres" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Saldo trimestral por setor — últimos 5 trimestres
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="plotly html-widget html-fill-item html-fill-container" id="htmlwidget-e5821e64ce739bdd5ff5" style="width:100%;height:406px;"></div>
+<script type="application/json" data-for="htmlwidget-e5821e64ce739bdd5ff5">{"x":{"data":[{"orientation":"v","width":[0.17999999999999994,0.17999999999999972,0.17999999999999972,0.17999999999999972,0.17999999999999972],"base":[-12,0,0,-73,0],"x":[0.70750000000000002,1.7075,2.7075,3.7075,4.7074999999999996],"y":[12,1,37,73,50],"text":["2025T1<br>Comércio<br>Saldo: -12","2025T2<br>Comércio<br>Saldo:   1","2025T3<br>Comércio<br>Saldo:  37","2025T4<br>Comércio<br>Saldo: -73","2026T1<br>Comércio<br>Saldo:  50"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(124,58,237,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Comércio","legendgroup":"Comércio","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.17999999999999994,0.18000000000000016,0.17999999999999972,0.17999999999999972,0.17999999999999972],"base":[0,0,0,0,0],"x":[0.90249999999999997,1.9025000000000001,2.9024999999999999,3.9024999999999999,4.9024999999999999],"y":[3,19,0,5,1],"text":["2025T1<br>Construção<br>Saldo:   3","2025T2<br>Construção<br>Saldo:  19","2025T3<br>Construção<br>Saldo:   0","2025T4<br>Construção<br>Saldo:   5","2026T1<br>Construção<br>Saldo:   1"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(217,119,6,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Construção","legendgroup":"Construção","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.18000000000000016,0.17999999999999972,0.17999999999999972,0.17999999999999972,0.17999999999999972],"base":[0,0,0,0,0],"x":[1.0974999999999999,2.0975000000000001,3.0975000000000001,4.0975000000000001,5.0975000000000001],"y":[10,8,1,2,8],"text":["2025T1<br>Indústria<br>Saldo:  10","2025T2<br>Indústria<br>Saldo:   8","2025T3<br>Indústria<br>Saldo:   1","2025T4<br>Indústria<br>Saldo:   2","2026T1<br>Indústria<br>Saldo:   8"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(37,99,235,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Indústria","legendgroup":"Indústria","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"orientation":"v","width":[0.18000000000000016,0.17999999999999972,0.17999999999999972,0.17999999999999972,0.17999999999999972],"base":[0,-4,0,0,0],"x":[1.2925,2.2925,3.2925,4.2925000000000004,5.2925000000000004],"y":[59,4,17,31,20],"text":["2025T1<br>Serviços<br>Saldo:  59","2025T2<br>Serviços<br>Saldo:  -4","2025T3<br>Serviços<br>Saldo:  17","2025T4<br>Serviços<br>Saldo:  31","2026T1<br>Serviços<br>Saldo:  20"],"type":"bar","textposition":"none","marker":{"autocolorscale":false,"color":"rgba(15,118,110,1)","line":{"width":1.8897637795275593,"color":"transparent"}},"name":"Serviços","legendgroup":"Serviços","showlegend":true,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[0.70750000000000002,1.7075,2.7075,3.7075,4.7074999999999996],"y":[-12,1,37,-73,50],"text":["-12","  1"," 37","-73"," 50"],"hovertext":["2025T1<br>Comércio<br>Saldo: -12","2025T2<br>Comércio<br>Saldo:   1","2025T3<br>Comércio<br>Saldo:  37","2025T4<br>Comércio<br>Saldo: -73","2026T1<br>Comércio<br>Saldo:  50"],"textfont":{"size":9.8267716535433092,"color":"rgba(31,41,55,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Comércio","legendgroup":"Comércio","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[0.90249999999999997,1.9025000000000001,2.9024999999999999,3.9024999999999999,4.9024999999999999],"y":[3,19,0,5,1],"text":["  3"," 19","  0","  5","  1"],"hovertext":["2025T1<br>Construção<br>Saldo:   3","2025T2<br>Construção<br>Saldo:  19","2025T3<br>Construção<br>Saldo:   0","2025T4<br>Construção<br>Saldo:   5","2026T1<br>Construção<br>Saldo:   1"],"textfont":{"size":9.8267716535433092,"color":"rgba(31,41,55,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Construção","legendgroup":"Construção","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.0974999999999999,2.0975000000000001,3.0975000000000001,4.0975000000000001,5.0975000000000001],"y":[10,8,1,2,8],"text":[" 10","  8","  1","  2","  8"],"hovertext":["2025T1<br>Indústria<br>Saldo:  10","2025T2<br>Indústria<br>Saldo:   8","2025T3<br>Indústria<br>Saldo:   1","2025T4<br>Indústria<br>Saldo:   2","2026T1<br>Indústria<br>Saldo:   8"],"textfont":{"size":9.8267716535433092,"color":"rgba(31,41,55,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Indústria","legendgroup":"Indústria","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[1.2925,2.2925,3.2925,4.2925000000000004,5.2925000000000004],"y":[59,-4,17,31,20],"text":[" 59"," -4"," 17"," 31"," 20"],"hovertext":["2025T1<br>Serviços<br>Saldo:  59","2025T2<br>Serviços<br>Saldo:  -4","2025T3<br>Serviços<br>Saldo:  17","2025T4<br>Serviços<br>Saldo:  31","2026T1<br>Serviços<br>Saldo:  20"],"textfont":{"size":9.8267716535433092,"color":"rgba(31,41,55,1)"},"type":"scatter","mode":"text","hoveron":"points","name":"Serviços","legendgroup":"Serviços","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null},{"x":[0.40000000000000002,5.5999999999999996],"y":[0,0],"text":"","type":"scatter","mode":"lines","line":{"width":1.8897637795275593,"color":"rgba(55,65,81,1)","dash":"solid"},"hoveron":"points","showlegend":false,"xaxis":"x","yaxis":"y","hoverinfo":"text","frame":null}],"layout":{"margin":{"t":27.68949771689498,"r":7.3059360730593621,"b":27.031963470319642,"l":43.105022831050242},"font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724},"xaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[0.40000000000000002,5.5999999999999996],"tickmode":"array","ticktext":["2025T1","2025T2","2025T3","2025T4","2026T1"],"tickvals":[1,2,3,4,5],"categoryorder":"array","categoryarray":["2025T1","2025T2","2025T3","2025T4","2026T1"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.68949771689498},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":false,"gridcolor":null,"gridwidth":0,"zeroline":false,"anchor":"y","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"yaxis":{"domain":[0,1],"automargin":true,"type":"linear","autorange":false,"range":[-92.799999999999997,82.759999999999991],"tickmode":"array","ticktext":["-50","0","50"],"tickvals":[-50,0,50.000000000000014],"categoryorder":"array","categoryarray":["-50","0","50"],"nticks":null,"ticks":"","tickcolor":null,"ticklen":3.6529680365296811,"tickwidth":0,"showticklabels":true,"tickfont":{"color":"rgba(77,77,77,1)","family":"","size":11.689497716894984},"tickangle":-0,"showline":false,"linecolor":null,"linewidth":0,"showgrid":true,"gridcolor":"rgba(235,235,235,1)","gridwidth":0.66417600664176002,"zeroline":false,"anchor":"x","title":{"text":"Saldo","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}},"hoverformat":".2f"},"shapes":[],"showlegend":true,"legend":{"bgcolor":null,"bordercolor":null,"borderwidth":0,"font":{"color":"rgba(0,0,0,1)","family":"","size":11.68949771689498},"orientation":"h","x":0.5,"y":-0.14999999999999999,"xanchor":"center","yanchor":"top","title":{"text":"","font":{"color":"rgba(0,0,0,1)","family":"","size":14.611872146118724}}},"hovermode":"closest","barmode":"relative"},"config":{"doubleClick":"reset","modeBarButtonsToAdd":["hoverclosest","hovercompare"],"showSendToCloud":false,"displaylogo":false},"source":"A","attrs":{"2bd03c672829":{"x":{},"y":{},"fill":{},"text":{},"type":"bar"},"2bd07b9372f2":{"x":{},"y":{},"fill":{},"text":{},"label":{},"vjust":{}},"2bd056f42fc1":{"yintercept":{}}},"cur_data":"2bd03c672829","visdat":{"2bd03c672829":["function (y) ","x"],"2bd07b9372f2":["function (y) ","x"],"2bd056f42fc1":["function (y) ","x"]},"highlight":{"on":"plotly_click","persistent":false,"dynamic":false,"selectize":false,"opacityDim":0.20000000000000001,"selected":{"opacity":1},"debounce":0},"shinyEvents":["plotly_hover","plotly_click","plotly_selected","plotly_relayout","plotly_brushed","plotly_brushing","plotly_clickannotation","plotly_doubleclick","plotly_deselect","plotly_afterplot","plotly_sunburstclick"],"base_url":"https://plot.ly"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Composição setorial — 2026T1" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Composição setorial — 2026T1
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-59ba1121a07e616925be" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-59ba1121a07e616925be">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Setor":["Comércio","Serviços","Indústria","Construção"],"Admissões":["284","173"," 20"," 19"],"Desligamentos":["234","153"," 12"," 18"],"Saldo":["50","20"," 8"," 1"],"Part. saldo (%)":["63,3%","25,3%","10,1%","1,3%"]},"columns":[{"id":"Setor","name":"Setor","type":"character"},{"id":"Admissões","name":"Admissões","type":"character"},{"id":"Desligamentos","name":"Desligamentos","type":"character"},{"id":"Saldo","name":"Saldo","type":"character"},{"id":"Part. saldo (%)","name":"Part. saldo (%)","type":"character"}],"highlight":true,"striped":true,"theme":{"headerStyle":{"background":"#1F4E79","color":"white"}},"dataKey":"48dad4cc96b6c290585a011e04e8afea"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+</div>
+<div id="perfil-do-trabalhador" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-perfil-do-trabalhador">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: 650px 450px; grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Distribuição do saldo por atributos — 2026T1" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Distribuição do saldo por atributos — 2026T1
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-a25f8769f157f8358ee0" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-a25f8769f157f8358ee0">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Categoria":["Escolaridade","Fundamental incompleto","Fundamental completo","Ensino médio","Ensino superior","Pós-graduação","Faixa etária","18 a 24 anos","30 a 39 anos","40 a 49 anos","25 a 29 anos","50 a 64 anos","Até 17 anos","Faixa salarial","Até 1 SM",">1 a 1,5 SM",">1,5 a 2 SM","Mais de 10 SM",">2 a 3 SM",">5 a 10 SM",">3 a 5 SM","Sexo","Mulher","Homem"],"Saldo":["","-7","-9","78","14"," 3","","41","16","11"," 6"," 3"," 2","","37","29","10"," 3"," 1"," 0","-1","","45","34"],"Δ 2025T1-2026T1 (%)":["","-216.7%","-550.0%","+110.8%","+27.3%","-25.0%","","+5.1%","-60.0%","+375.0%","+220.0%","+121.4%","-60.0%","","+436.4%","-60.3%","+233.3%","+200.0%","+200.0%","","+0.0%","","+60.7%","+6.2%"],"Part. saldo (%)":["","-8,9%","-11,4%","98,7%","17,7%","3,8%","","51,9%","20,3%","13,9%","7,6%","3,8%","2,5%","","46,8%","36,7%","12,7%","3,8%","1,3%","0,0%","-1,3%","","57,0%","43,0%"]},"columns":[{"id":"Categoria","name":"Categoria","type":"character"},{"id":"Saldo","name":"Saldo","type":"character"},{"id":"Δ 2025T1-2026T1 (%)","name":"Δ 2025T1-2026T1 (%)","type":"character"},{"id":"Part. saldo (%)","name":"Part. saldo (%)","type":"character"}],"pagination":false,"rowStyle":[{"background":"#EFF6FF","fontWeight":"bold"},null,null,null,null,null,{"background":"#EFF6FF","fontWeight":"bold"},null,null,null,null,null,null,{"background":"#EFF6FF","fontWeight":"bold"},null,null,null,null,null,null,null,{"background":"#EFF6FF","fontWeight":"bold"},null,null],"theme":{"headerStyle":{"background":"#1F4E79","color":"white"}},"dataKey":"849c8e15806423edae10f82bcf86cae1"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card cell html-fill-item html-fill-container bslib-card" data-title="Top 8 ocupações por saldo líquido" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Top 8 ocupações por saldo líquido
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<div class="cell-output-display html-fill-item html-fill-container">
+<div class="reactable html-widget html-fill-item html-fill-container" id="htmlwidget-504c7d5c256a698cae59" style="width:auto;height:auto;"></div>
+<script type="application/json" data-for="htmlwidget-504c7d5c256a698cae59">{"x":{"tag":{"name":"Reactable","attribs":{"data":{"Ocupação":["Repositor de Mercadorias","Operador de Telemarketing Ativo e Receptivo","Operador de Caixa","Atendente de Lojas e Mercados","Assistente Administrativo","Fiscal de Loja","Faxineiro (Desativado em 2010)","Pedreiro"],"Saldo":["29","28","15"," 8"," 7"," 6"," 5"," 5"],"% Mulheres (adm.)":["10,5%","25,0%","41,4%","37,5%","41,4%","0,0%","36,4%","0,0%"],"F. etária modal":["18 a 24 anos","18 a 24 anos","18 a 24 anos","18 a 24 anos","18 a 24 anos","30 a 39 anos","30 a 39 anos","30 a 39 anos"],"Sal. médio (R$)":["R$ 1.607","R$ 1.621","R$ 1.623","R$ 1.600","R$ 1.692*","R$ 1.743","R$ 1.621","R$ 2.052"]},"columns":[{"id":"Ocupação","name":"Ocupação","type":"character"},{"id":"Saldo","name":"Saldo","type":"character"},{"id":"% Mulheres (adm.)","name":"% Mulheres (adm.)","type":"character"},{"id":"F. etária modal","name":"F. etária modal","type":"character"},{"id":"Sal. médio (R$)","name":"Sal. médio (R$)","type":"character"}],"highlight":true,"striped":true,"theme":{"headerStyle":{"background":"#1F4E79","color":"white"}},"dataKey":"a013d666a4ce98a7643d52c0aa94dfab"},"children":[]},"class":"reactR_markup"},"evals":[],"jsHooks":[]}</script>
+</div>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div>
+</div>
+</div>
+</div>
+<div id="sobre" class="dashboard-page tab-pane grid-skip html-fill-item html-fill-container" data-orientation="rows" aria-labelledby="tab-sobre">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-rows: minmax(3em, 1fr); grid-auto-columns: minmax(0, 1fr);">
+<div class="html-fill-item html-fill-container bslib-grid" style="display: grid; grid-template-columns: minmax(3em, 1fr) minmax(3em, 1fr);
+grid-auto-rows: minmax(0, 1fr);">
+<div class="card html-fill-item html-fill-container bslib-card" data-title="Metodologia" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Metodologia
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<p><strong>Fonte</strong>: Novo CAGED (MTE) e série histórica MTE. Cobertura: emprego formal celetista. Atualização: mensal, com defasagem de aproximadamente 60 dias.</p>
+<p><strong>Período de referência</strong>: 2026T1. <strong>Comparação interanual</strong>: 2025T1.</p>
+<p><strong>Estoque</strong>: reconstruído a partir do último ponto histórico do MTE (Dez/2025) acumulando os saldos trimestrais do CAGED. Isso garante coerência entre o nível absoluto e as variações.</p>
+<p><strong>Salário médio (CBO)</strong>: winsorizado em 10× o salário mínimo. Valores acima desse teto — interpretados como erros de digitação no eSocial — são excluídos do cálculo. Asterisco (*) na tabela indica ocupações onde o tratamento foi aplicado.</p>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><div class="card html-fill-item html-fill-container bslib-card" data-title="Atualização do dashboard" data-bslib-card-init="" data-require-bs-caller="card()" data-full-screen="false">
+<div class="card-header"><div class="card-title"><span style="display: inline">
+Atualização do dashboard
+</span></div></div>
+<div class="card-body html-fill-item html-fill-container">
+<p>Este dashboard é regenerado a cada novo trimestre quando o MTE publica os dados do CAGED. O fluxo é:</p>
+<ol type="1">
+<li>Os arquivos novos do CAGED são baixados para a pasta de dados.</li>
+<li>O boletim é renderizado (<code>quarto render boletim_trimestral_mercado_trabalho.qmd</code>), o que atualiza o <code>cache_dashboard.rds</code>.</li>
+<li>Este dashboard é renderizado a partir do cache atualizado.</li>
+<li>O HTML resultante é publicado via <code>quarto publish quarto-pub</code>.</li>
+</ol>
+</div>
+<bslib-tooltip placement="auto" bsoptions="[]" data-require-bs-version="5" data-require-bs-caller="tooltip()">
+    <template>Expand</template>
+    <span class="bslib-full-screen-enter badge rounded-pill">
+        <svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 24 24" style="height:1em;width:1em;" aria-hidden="true" role="img"><path d="M20 5C20 4.4 19.6 4 19 4H13C12.4 4 12 3.6 12 3C12 2.4 12.4 2 13 2H21C21.6 2 22 2.4 22 3V11C22 11.6 21.6 12 21 12C20.4 12 20 11.6 20 11V5ZM4 19C4 19.6 4.4 20 5 20H11C11.6 20 12 20.4 12 21C12 21.6 11.6 22 11 22H3C2.4 22 2 21.6 2 21V13C2 12.4 2.4 12 3 12C3.6 12 4 12.4 4 13V19Z"></path></svg>
+    </span>
+</bslib-tooltip><script data-bslib-card-init="">bslib.Card.initializeAllCards();</script></div><!--
+─────────────────────────────────────────────────────────────────────────────
+SNIPPET PARA O BOLETIM SALVAR O CACHE
+─────────────────────────────────────────────────────────────────────────────
+Adicione ao final do chunk de preparação de dados do boletim:
+
+saveRDS(
+  list(
+    tri_municipio    = tri_municipio,
+    regiao_periodo   = regiao_periodo,
+    ranking_municipios = ranking_municipios,
+    setores_mun      = setores_mun,
+    setores_regiao   = setores_regiao,
+    estrutura_setorial_hist = estrutura_setorial_hist,
+    perfil_unif      = tabela_perfil_unificada2,
+    top_cbo          = top_cbo_saldo,
+    ref_mun          = ref_mun,
+    ref_regiao       = ref_regiao,
+    pct_mun_no_reg   = pct_mun_no_reg
+  ),
+  here::here("cache_dashboard.rds")
+)
+
+─────────────────────────────────────────────────────────────────────────────
+SNIPPET DE GITHUB ACTIONS — .github/workflows/render-dashboard.yml
+─────────────────────────────────────────────────────────────────────────────
+
+name: Render Dashboard
+on:
+  push:
+    paths:
+      - "dados_caged/**"
+      - "dashboard_mercado_trabalho.qmd"
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          packages: |
+            tidyverse
+            plotly
+            reactable
+            here
+            glue
+            lubridate
+            htmltools
+      - name: Render dashboard
+        run: quarto render dashboard_mercado_trabalho.qmd
+      - name: Publish to Quarto Pub
+        env:
+          QUARTO_PUB_AUTH_TOKEN: ${{ secrets.QUARTO_PUB_AUTH_TOKEN }}
+        run: quarto publish quarto-pub dashboard_mercado_trabalho.qmd --no-prompt
+--><div id="3ade8a4a-fb1d-4a6c-8409-ac45482d5fc9" class="hidden html-fill-item html-fill-container">
+
+</div>
+</div>
+</div>
+</div>
+</div>
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /container fluid -->
+
+<script type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (_event) {
+  if (window.bslib.Card) {
+    window.bslib.Card.initializeAllCards();
+  }
+}); 
+</script>
+  
+
+
+
+</body></html>
